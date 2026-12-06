@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h2>Welcome to AI Shopping</h2>
+
+    <hr>
+
+    <form action="/search/" method="post">
+
+        <div class="input-group">
+
+            <input
+                type="text"
+                name="query"
+                class="form-control"
+                placeholder="Search Product..."
+                required>
+
+            <button class="btn btn-primary">
+                Search
+            </button>
+
+        </div>
+
+    </form>
+</div>
+
+{% endblock %}

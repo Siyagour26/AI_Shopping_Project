@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}
+Search Result
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h2>Product Comparison</h2>
+
+    <h5 class="text-secondary">
+        Search : {{ query }}
+    </h5>
+
+    <table class="table table-bordered table-hover mt-4">
+
+        <thead class="table-dark">
+
+        <tr>
+            <th>Website</th>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Rating</th>
+            <th>Buy</th>
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for product in products %}
+
+            {% if loop.first %}
+            <tr class="table-success">
+            {% else %}
+            <tr>
+            {% endif %}
+
+                <td>{{ product.website }}</td>
+
+                <td>
+                    <img src="{{ product.image }}"
+                         width="80"
+                         class="me-2">
+
+                    {{ product.name }}
+                </td>
+
+                <td>{{ product.price }}</td>
+
+                <td>
+                    {% if product.rating %}
+                        ⭐ {{ product.rating }}
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+
+                <td>
+                    <a href="{{ product.link }}"
+                       target="_blank"
+                       class="btn btn-success btn-sm">
+                        Buy Now
+                    </a>
+                </td>
+
+            </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}
